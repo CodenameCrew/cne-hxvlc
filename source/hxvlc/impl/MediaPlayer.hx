@@ -214,7 +214,15 @@ class MediaPlayer extends Finalizeable
 	{
 		if (nativeMediaPlayer != null)
 		{
+			#if (cpp && !hl)
+			untyped __cpp__("__hxcpp_enter_gc_free_zone()");
+			#end
+
 			LibVLC.media_player_release(nativeMediaPlayer);
+
+			#if (cpp && !hl)
+			untyped __cpp__("__hxcpp_exit_gc_free_zone()");
+			#end
 
 			nativeMediaPlayer = null;
 		}
